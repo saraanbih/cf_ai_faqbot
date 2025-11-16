@@ -1,0 +1,23 @@
+name = "cf-ai-faqbot"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Workers AI binding for LLM access
+[ai]
+binding = "AI"
+
+# Durable Objects configuration for conversation state
+[[durable_objects.bindings]]
+name = "CHATBOT"
+class_name = "ChatbotDO"
+script_name = "cf-ai-faqbot"
+
+# Durable Object migrations
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatbotDO"]
+
+# Optional: Custom domain routing
+# [[routes]]
+# pattern = "chat.yourdomain.com/*"
+# zone_name = "yourdomain.com"
